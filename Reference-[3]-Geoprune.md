@@ -2,9 +2,23 @@
 
 ## Specialty
 - represent time constraints (eg. waiting time and detour time) of trip requests **using circles and ellipses**, which can be computed and updated efficiently
-- index circles and ellipses using efficient data structures such as **R-trees** (To find out more about R-trees, check the reference below.)
+- index circles and ellipses using efficient data structures such as **R-trees** (To find out more about R-trees, read [R-trees](http://www.jidum.com/jidums/view.do?jidumId=159).)
 - experiments show that Geoprune reduces the number of vehicle candidates in nearly all cases by **an order of magnitude**, which means less competition among the candidates
 - reduce update cost by **two to three orders of magnitude**
+
+## Running time of GeoPrune
+
+_O(sqrt(|S||C|) + |S||C| log(|S||C|))_
+|S|: maximum number of stops of the vehicle schedules
+|C|: number of vehicles
+
+## Time for updating the states for a newly assigned trip request
+_O(|S|(log(|S||C|))^2)_
+
+## Time to update for moving vehicles in every time slot
+_ O(|S|log(|S||C|)+ |C|(log|C|)^2)_
+
+
 
 ## Prune-and-select scheme to find matches for trip requests
 1. Pruning stage:
@@ -18,7 +32,7 @@ The computation time of selection stage largely depends on pruning stage since i
 * find vehicles that satisfy the service constraints of trip requests rather than any particular optimization goal
 * time constraint: latest arrival times of trip requests
 * check all constraints of new trip request and currently served requests => challenging algorithm efficiency
-* real-time dynamic ride-sharing setting에 적합한 ellipse idea
+* real-time dynamic ride-sharing setting에 적합한 ellipse idea로서 every vehicle use a single ellipse to cover its entire route 보다는 **use multiple ellipses to tightly bound the pruning area of a vehicle**
 
 ## Basis of Geoprune
 
