@@ -9,14 +9,14 @@
 ## Running time of GeoPrune
 
 _O(sqrt(|S||C|) + |S||C| log(|S||C|))_
-|S|: maximum number of stops of the vehicle schedules
-|C|: number of vehicles
+> |S|: maximum number of stops of the vehicle schedules
+> |C|: number of vehicles
 
 ## Time for updating the states for a newly assigned trip request
 _O(|S|(log(|S||C|))^2)_
 
 ## Time to update for moving vehicles in every time slot
-_ O(|S|log(|S||C|)+ |C|(log|C|)^2)_
+_O(|S|log(|S||C|)+ |C|(log|C|)^2)_
 
 
 
