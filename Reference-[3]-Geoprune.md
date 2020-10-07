@@ -23,14 +23,20 @@ _O(|S|log(|S||C|)+ |C|(log|C|)^2)_
 ## Prune-and-select scheme to find matches for trip requests
 1. Pruning stage:
 > 1) filter out vehicles like the ones that are too far away
+
 > 2) update any information needed for future pruning
+
 2. Selection stage: select the optimal vehicle among the rest of vehicles and add the new trip requests to their routes
 
 The computation time of selection stage largely depends on pruning stage since it requires checks on all the remaining vehicles. So, the ******pruning stage is crucial****** part since it affects both efficiency of the selection stage and the overall matching efficiency.
 
 ## Goal of Geoprune
 * find vehicles that satisfy the service constraints of trip requests rather than any particular optimization goal
-* time constraint: latest arrival times of trip requests
+* time constraint: 
+> > 1. latest pickup time of ri
+
+> > 2. latest arrival times of ri
+
 * check all constraints of new trip request and currently served requests => challenging algorithm efficiency
 * real-time dynamic ride-sharing setting에 적합한 ellipse idea로서 every vehicle use a single ellipse to cover its entire route 보다는 **use multiple ellipses to tightly bound the pruning area of a vehicle**
 
@@ -38,5 +44,33 @@ The computation time of selection stage largely depends on pruning stage since i
 
 Check Figure 1.
 
+Vehicle _c_ can visit a point _p_ on its way to _e_ only if satisfy
 _dist(s,p)/vmax_ + __dist(p, e)/vmax__ ≤ _t1_
+
+Check Table 1. Frequently Used Symbols
+
+## Vehicle schedule
+
+### Trip schedule recorder
+arr[k] : earliest estimated arrival time to stop _p_k_
+
+ddl[k] : latest arrival time at stop _p_k_
+
+slk[] : slack time
+
+
+_slk[k] = min{ddl[i] − arr[i]}, i = k, ...,m._
+
+_slk[k] = min{(ddl[k] − arr[k]),slk[k + 1]}_
+
+The maximum allowed travel time between _(p_k−1, p_k)_ is _arr[k] − arr[k − 1] + slk[k]_.
+
+### Valid trip schedule
+
+> 1.  Point order constraint: must visit _r_j.s_ before _r_j.e_ for any trip _r_j_ assigned to vehicle _c_i_.
+
+> 2.  Time constraint: _r_j_ must be picked up before _r_j.lp_
+ and be dropped off by _r_j.ld_.
+
+> 3.  Capacity constraint: the number of passengers must be within the vehicle capacity.
 
