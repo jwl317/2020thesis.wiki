@@ -85,5 +85,9 @@ Check Figure 5.
 ## GeoPrune Algorithm
 
 Algorithm 1. Pruning.
+
 Algorithm 2. Match update.
+
 Algorithm 3. Move update.
+
+Summarized in ppt slides.
