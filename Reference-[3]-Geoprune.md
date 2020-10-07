@@ -33,9 +33,9 @@ The computation time of selection stage largely depends on pruning stage since i
 ## Goal of GeoPrune
 * find vehicles that satisfy the service constraints of trip requests rather than any particular optimization goal
 * time constraint: 
-> 1. latest pickup time of ri
+> 1. latest pickup time of r_i
 
-> 2. latest arrival times of ri
+> 2. latest arrival times of r_i
 
 * check all constraints of new trip request and currently served requests => challenging algorithm efficiency
 * real-time dynamic ride-sharing setting에 적합한 ellipse idea로서 every vehicle use a single ellipse to cover its entire route 보다는 **use multiple ellipses to tightly bound the pruning area of a vehicle**
