@@ -30,17 +30,17 @@ _O(|S|log(|S||C|)+ |C|(log|C|)^2)_
 
 The computation time of selection stage largely depends on pruning stage since it requires checks on all the remaining vehicles. So, the ******pruning stage is crucial****** part since it affects both efficiency of the selection stage and the overall matching efficiency.
 
-## Goal of Geoprune
+## Goal of GeoPrune
 * find vehicles that satisfy the service constraints of trip requests rather than any particular optimization goal
 * time constraint: 
-> > 1. latest pickup time of ri
+> 1. latest pickup time of ri
 
-> > 2. latest arrival times of ri
+> 2. latest arrival times of ri
 
 * check all constraints of new trip request and currently served requests => challenging algorithm efficiency
 * real-time dynamic ride-sharing setting에 적합한 ellipse idea로서 every vehicle use a single ellipse to cover its entire route 보다는 **use multiple ellipses to tightly bound the pruning area of a vehicle**
 
-## Basis of Geoprune
+## Basis of GeoPrune
 
 Check Figure 1.
 
@@ -74,3 +74,16 @@ The maximum allowed travel time between _(p_k−1, p_k)_ is _arr[k] − arr[k �
 
 > 3.  Capacity constraint: the number of passengers must be within the vehicle capacity.
 
+## Pruning Rules
+
+Check Figure 5.
+
+1) Insert-insert
+2) Insert-append
+3) Append-append
+
+## GeoPrune Algorithm
+
+Algorithm 1. Pruning.
+Algorithm 2. Match update.
+Algorithm 3. Move update.
