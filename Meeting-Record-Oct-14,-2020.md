@@ -1,6 +1,5 @@
 Presented, shared and discussed on T-share
 
-![Note on the board](https://drive.google.com/file/d/1kLSGdU_tiZdq_BbW-HptLDv7G8S1ycTt/view?usp=sharing)
 Anchor mark is used for not exact source and destination node.
 
 T-share's problem definition is not directly related to our thesis.
