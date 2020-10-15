@@ -13,6 +13,10 @@ For next meeting, email professor and Bien Aime with the following updates:
 > 2. What are the similarities and differences between this paper and our topic?
 > 3. What are useful for our topic?
 
+Updated at Oct 14, 2020
+* gnuplot install failed at Make command.
+
+
 
 
 
